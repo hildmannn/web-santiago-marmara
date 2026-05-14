@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santiago Marmara | Kinesiología Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:      #285AC7;
+      --blue-dark: #1a3d8f;
+      --blue-light:#4a7bef;
+      --mint:      #24EDC2;
+      --mint-dark: #18c9a2;
+      --mint-light:#6ff5d8;
+      --white:     #ffffff;
+      --off-white: #f4f8ff;
+      --gray-100:  #eef2f9;
+      --gray-300:  #c3cfe2;
+      --gray-600:  #6b7a9a;
+      --gray-900:  #0d1b3e;
+      --font-body: 'Inter', sans-serif;
+      --font-head: 'Playfair Display', serif;
+      --radius:    18px;
+      --radius-lg: 32px;
+      --shadow:    0 8px 40px rgba(40,90,199,0.12);
+      --shadow-lg: 0 20px 80px rgba(40,90,199,0.18);
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--gray-900);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    section { position: relative; overflow: hidden; }
+
+    /* ═══════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gray-100); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 2px 30px rgba(40,90,199,0.10);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: white;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      line-height: 1.1;
+    }
+
+    .nav-logo-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gray-900);
+      white-space: nowrap;
+    }
+
+    .navbar.scrolled .nav-logo-name { color: var(--gray-900); }
+
+    .nav-logo-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* White logo text on hero */
+    .navbar:not(.scrolled) .nav-logo-name,
+    .navbar:not(.scrolled) .nav-logo-sub { color: rgba(255,255,255,0.95); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .navbar.scrolled .nav-links a { color: var(--gray-900); }
+
+    .nav-links a:hover,
+    .navbar.scrolled .nav-links a:hover {
+      background: var(--gray-100);
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      background: var(--mint) !important;
+      color: var(--gray-900) !important;
+      font-weight: 600 !important;
+      padding: 10px 22px !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--mint-dark) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(36,237,194,0.35) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled .nav-hamburger span { background: var(--gray-900); }
+
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 80px;
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a3d8f 40%, #285AC7 70%, #1cb99a 100%);
+      position: relative;
+    }
+
+    /* Organic blob shapes */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55%;
+      height: 110%;
+      background: radial-gradient(ellipse at center, rgba(36,237,194,0.18) 0%, transparent 70%);
+      border-radius: 60% 40% 50% 30% / 50% 40% 60% 40%;
+      animation: morphBlob 12s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 50%;
+      height: 80%;
+      background: radial-gradient(ellipse at center, rgba(36,237,194,0.10) 0%, transparent 60%);
+      border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+      animation: morphBlob 15s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes morphBlob {
+      0%   { border-radius: 60% 40% 50% 30% / 50% 40% 60% 40%; transform: scale(1) rotate(0deg); }
+      50%  { border-radius: 30% 70% 40% 60% / 40% 60% 30% 70%; transform: scale(1.05) rotate(5deg); }
+      100% { border-radius: 50% 50% 60% 40% / 30% 60% 40% 70%; transform: scale(0.95) rotate(-5deg); }
+    }
+
+    /* Floating particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(36,237,194,0.25);
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(36,237,194,0.15);
+      border: 1px solid rgba(36,237,194,0.4);
+      color: var(--mint);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-tag i { font-size: 11px; }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 22px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--mint), var(--mint-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--mint);
+      color: var(--gray-900);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(36,237,194,0.4);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+      border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .hero-stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .hero-stat-value span { color: var(--mint); }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Hero image card */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.35);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,62,0.7) 0%, transparent 50%);
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      right: 28px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      color: white;
+    }
+
+    .hero-card-badge-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-badge-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-badge-sub i { color: var(--mint); }
+
+    .hero-floating-card {
+      position: absolute;
+      background: white;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .hero-floating-card.card-top {
+      top: -20px;
+      right: -30px;
+      animation-delay: 0s;
+    }
+
+    .hero-floating-card.card-mid {
+      bottom: 120px;
+      right: -40px;
+      animation-delay: 2s;
+    }
+
+    .float-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .float-icon.blue { background: rgba(40,90,199,0.1); color: var(--blue); }
+    .float-icon.mint { background: rgba(36,237,194,0.1); color: var(--mint-dark); }
+
+    .float-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--gray-900); }
+    .float-text span   { font-size: 11px; color: var(--gray-600); }
+
+    /* ═══════════════════════════════════════════════
+       SECTION HELPERS
+    ═══════════════════════════════════════════════ */
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(40,90,199,0.08);
+      color: var(--blue);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .section-tag.mint {
+      background: rgba(36,237,194,0.12);
+      color: var(--mint-dark);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--gray-900);
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--blue), var(--mint-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ═══════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════ */
+    .about {
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 200px;
+      height: 200px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: var(--shadow);
+    }
+
+    .about-shape {
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mint), var(--blue));
+      opacity: 0.15;
+    }
+
+    .about-list {
+      list-style: none;
+      margin: 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .about-list li .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .about-credentials {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .credential-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid var(--gray-300);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      box-shadow: var(--shadow);
+    }
+
+    .credential-badge i { color: var(--blue); font-size: 16px; }
+
+    /* ═══════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════ */
+    .services { background: white; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--off-white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--mint));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+      background: white;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(40,90,199,0.1), rgba(36,237,194,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 24px;
+      color: var(--blue);
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      color: white;
+    }
+
+    .service-title {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--gray-900);
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 14px;
+      background: rgba(40,90,199,0.08);
+      color: var(--blue);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════
+       PROCESS / HOW IT WORKS
+    ═══════════════════════════════════════════════ */
+    .process { background: var(--gray-900); }
+
+    .process .section-title { color: white; }
+    .process .section-desc  { color: rgba(255,255,255,0.6); }
+    .process .section-tag   { background: rgba(36,237,194,0.15); color: var(--mint); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 42px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--mint));
+      z-index: 0;
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--gray-900);
+      border: 3px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 auto 24px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step:nth-child(odd) .step-num  { border-color: var(--blue); color: var(--blue-light); }
+    .step:nth-child(even) .step-num { border-color: var(--mint); color: var(--mint); }
+
+    .step:hover .step-num {
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      border-color: transparent;
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════════
+       VIDEO SECTION
+    ═══════════════════════════════════════════════ */
+    .videos { background: var(--off-white); }
+
+    .videos-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .videos-header-row .section-header {
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    .videos-header-row .section-desc { margin: 0; }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ─── Empty placeholder card ─── */
+    .video-placeholder {
+      background: white;
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 9 / 16;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(40,90,199,0.03), rgba(36,237,194,0.06));
+    }
+
+    .video-placeholder:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .video-ph-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(40,90,199,0.12), rgba(36,237,194,0.12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--blue);
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-ph-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gray-900);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .video-ph-sub {
+      font-size: 12px;
+      color: var(--gray-600);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 24px;
+      line-height: 1.5;
+    }
+
+    .video-ph-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(40,90,199,0.1);
+      color: var(--blue);
+      border: 1px solid rgba(40,90,199,0.2);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .video-ph-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       INSTAGRAM SECTION
+    ═══════════════════════════════════════════════ */
+    .instagram { background: white; }
+
+    .ig-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .ig-header .section-header {
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    .ig-handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .ig-handle-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(131,58,180,0.35);
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .ig-placeholder {
+      background: var(--gray-100);
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .ig-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(131,58,180,0.05),
+        rgba(253,29,29,0.04),
+        rgba(252,176,69,0.06));
+    }
+
+    .ig-placeholder:hover {
+      border-color: #c13584;
+      transform: scale(1.02);
+      box-shadow: var(--shadow);
+    }
+
+    .ig-ph-icon {
+      font-size: 32px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ig-ph-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ig-placeholder:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .ig-placeholder:first-child .ig-ph-icon { font-size: 48px; }
+
+    .ig-placeholder:first-child .ig-ph-label { font-size: 13px; }
+
+    .ig-coming-soon {
+      position: absolute;
+      bottom: 14px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════ */
+    .testimonials { background: var(--off-white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      font-size: 80px;
+      font-family: var(--font-head);
+      color: var(--gray-100);
+      line-height: 1;
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .stars i { color: #f5a623; font-size: 14px; }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.75;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gray-100);
+    }
+
+    .author-avatar-placeholder {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gray-900);
+    }
+
+    .author-desc {
+      font-size: 12px;
+      color: var(--gray-600);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════════════ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue), var(--mint-dark));
+      padding: 80px 5%;
+    }
+
+    .cta-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .cta-desc {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.35);
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .cta-phone:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ═══════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════ */
+    .contact { background: var(--gray-900); }
+
+    .contact .section-title { color: white; }
+    .contact .section-desc  { color: rgba(255,255,255,0.6); }
+    .contact .section-tag   { background: rgba(36,237,194,0.15); color: var(--mint); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(36,237,194,0.1);
+      border: 1px solid rgba(36,237,194,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--mint);
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .contact-item-value a {
+      color: white;
+      transition: var(--transition);
+    }
+
+    .contact-item-value a:hover { color: var(--mint); }
+
+    /* Contact form */
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      color: white;
+      font-family: var(--font-body);
+      font-size: 15px;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-control::placeholder { color: rgba(255,255,255,0.35); }
+
+    select.form-control option {
+      background: var(--gray-900);
+      color: white;
+    }
+
+    .form-control:focus {
+      border-color: var(--mint);
+      background: rgba(36,237,194,0.07);
+      box-shadow: 0 0 0 3px rgba(36,237,194,0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, var(--mint), var(--blue-light));
+      border: none;
+      border-radius: 12px;
+      color: var(--gray-900);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .form-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(36,237,194,0.35);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    .footer {
+      background: #080f22;
+      padding: 60px 5% 30px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      margin-top: 18px;
+      max-width: 320px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .footer-social-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-social-btn.ig:hover {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+      border-color: transparent;
+    }
+
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--mint); padding-left: 4px; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-copy span { color: var(--mint); }
+
+    .footer-bottom-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-bottom-badge i { color: var(--mint); }
+
+    /* ═══════════════════════════════════════════════
+       FLOATING WHATSAPP
+    ═══════════════════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      background: #25d366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+      transition: var(--transition);
+      animation: waPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+      50%       { box-shadow: 0 6px 28px rgba(37,211,102,0.45), 0 0 0 14px rgba(37,211,102,0.12); }
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+      background: #128c7e;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SCROLL REVEAL ANIMATIONS
+    ═══════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ═══════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .services-grid     { grid-template-columns: repeat(2, 1fr); }
+      .process-steps     { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top        { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-inner        { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual       { order: -1; }
+      .hero-card         { max-width: 320px; margin: 0 auto; }
+      .hero-card img     { height: 360px; }
+      .hero-floating-card { display: none; }
+
+      .about-grid        { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid     { grid-template-columns: 1fr; }
+      .process-steps     { grid-template-columns: 1fr 1fr; }
+      .videos-grid       { grid-template-columns: 1fr 1fr; }
+      .ig-grid           { grid-template-columns: repeat(2, 1fr); }
+      .ig-placeholder:first-child { grid-column: span 1; grid-row: span 1; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid      { grid-template-columns: 1fr; }
+      .footer-top        { grid-template-columns: 1fr; gap: 36px; }
+      .form-row          { grid-template-columns: 1fr; }
+      .hero-stats        { flex-wrap: wrap; gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .videos-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="#inicio" class="nav-logo">
+      <div class="nav-logo-mark">SM</div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">Santiago Marmara</div>
+        <div class="nav-logo-sub">Kinesiología &amp; Rehabilitación</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#sobre-mi">Sobre Mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#testimonios">Opiniones</a></li>
+      <li><a href="#contacto" class="nav-cta">Turnos</a></li>
+    </ul>
+
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-particles" id="particles"></div>
+
+    <div class="hero-inner">
+      <!-- Text -->
+      <div class="hero-text">
+        <div class="hero-tag">
+          <i class="fa-solid fa-circle" style="color:var(--mint);font-size:8px;"></i>
+          Kinesiología Profesional
+        </div>
+        <h1 class="hero-title">
+          Tu cuerpo<br>merece<br><span>moverse libre.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Soy Santiago Marmara, kinesiólogo especializado en rehabilitación funcional,
+          recuperación deportiva y bienestar del movimiento. Atención personalizada,
+          resultados reales.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">
+            <i class="fa-solid fa-calendar-check"></i>
+            Sacar turno
+          </a>
+          <a href="#servicios" class="btn-outline">
+            <i class="fa-solid fa-arrow-down"></i>
+            Ver servicios
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">5<span>+</span></div>
+            <div class="hero-stat-label">Años de experiencia</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">200<span>+</span></div>
+            <div class="hero-stat-label">Pacientes recuperados</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">98<span>%</span></div>
+            <div class="hero-stat-label">Satisfacción</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img
+            src="assets/2.PNG"
+            alt="Santiago Marmara - Kinesiología"
+          />
+          <div class="hero-card-overlay"></div>
+          <div class="hero-card-badge">
+            <div class="hero-card-badge-title">Santiago Marmara</div>
+            <div class="hero-card-badge-sub">
+              <i class="fa-solid fa-location-dot"></i>
+              Río Cuarto, Córdoba &nbsp;·&nbsp; <i class="fa-solid fa-star" style="color:#f5a623;"></i> 5.0
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-floating-card card-top">
+          <div class="float-icon blue"><i class="fa-solid fa-dumbbell"></i></div>
+          <div class="float-text">
+            <strong>Recuperación deportiva</strong>
+            <span>Vuelta al rendimiento máximo</span>
+          </div>
+        </div>
+
+        <div class="hero-floating-card card-mid">
+          <div class="float-icon mint"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div class="float-text">
+            <strong>+200 pacientes</strong>
+            <span>Atendidos este año</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SOBRE MÍ
+  ════════════════════════════════════════ -->
+  <section class="about" id="sobre-mi">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <div class="about-shape"></div>
+          <img
+            class="about-img-main"
+            src="assets/1.PNG"
+            alt="Santiago Marmara en sesión"
+          />
+          <img
+            class="about-img-accent"
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80&fit=crop"
+            alt="Rehabilitación"
+          />
+        </div>
+
+        <div class="about-content">
+          <div class="section-tag reveal"><i class="fa-solid fa-user"></i> &nbsp;Sobre Mí</div>
+          <h2 class="section-title reveal">
+            Movimiento es<br><span>salud y libertad</span>
+          </h2>
+          <p class="section-desc" style="margin:0;text-align:left;" class="reveal">
+            Soy kinesiólogo recibido con pasión por el movimiento humano y la rehabilitación integral.
+            Me especializo en escuchar a cada paciente, entender su cuerpo y diseñar un tratamiento
+            a medida para que pueda recuperarse de verdad, no solo temporalmente.
+          </p>
+
+          <ul class="about-list reveal">
+            <li>
+              <span class="check"><i class="fa-solid fa-check"></i></span>
+              Licenciado en Kinesiología y Fisiatría – Universidad de Mendoza
+            </li>
+            <li>
+              <span class="check"><i class="fa-solid fa-check"></i></span>
+              Especialización en Kinesioterapia Deportiva y Funcional
+            </li>
+            <li>
+              <span class="check"><i class="fa-solid fa-check"></i></span>
+              Formación en Kiropraxia
+            </li>
+            <li>
+              <span class="check"><i class="fa-solid fa-check"></i></span>
+              Atención domiciliaria, a distancia y en consultorio
+            </li>
+            <li>
+              <span class="check"><i class="fa-solid fa-check"></i></span>
+              Compromiso real con cada proceso de recuperación
+            </li>
+          </ul>
+
+          <div class="about-credentials reveal">
+            <div class="credential-badge"><i class="fa-solid fa-graduation-cap"></i> Licenciado Kine</div>
+            <div class="credential-badge"><i class="fa-solid fa-shield-halved"></i> Matrícula habilitada</div>
+            <div class="credential-badge"><i class="fa-solid fa-heart"></i> + 5 años</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SERVICIOS
+  ════════════════════════════════════════ -->
+  <section class="services" id="servicios">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal"><i class="fa-solid fa-list-check"></i>&nbsp; Especialidades</div>
+        <h2 class="section-title reveal">Servicios que <span>transforman</span></h2>
+        <p class="section-desc reveal">Tratamientos personalizados con enfoque integral para que tu cuerpo funcione como debe.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-person-running"></i></div>
+          <div class="service-title">Kinesiología Deportiva</div>
+          <p class="service-desc">Recuperación de lesiones musculares, articulares y ligamentosas en atletas y deportistas amateurs. Vuelta al rendimiento de forma segura y progresiva.</p>
+          <span class="service-tag">Deporte</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fa-solid fa-bone"></i></div>
+          <div class="service-title">Rehabilitación Traumatológica</div>
+          <p class="service-desc">Post-operatorios, fracturas, esguinces y luxaciones. Protocolo de recuperación estructurado para recuperar movilidad y fuerza de manera gradual.</p>
+          <span class="service-tag">Traumatología</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fa-solid fa-spine"></i></div>
+          <div class="service-title">Columna &amp; Postura</div>
+          <p class="service-desc">Cervicalgias, lumbalgias, hernias, escoliosis y malas posturas. Tratamiento manual combinado con ejercicio terapéutico para alivio duradero.</p>
+          <span class="service-tag">Columna</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+          <div class="service-title">Dry Needling</div>
+          <p class="service-desc">Punción seca sobre puntos gatillo miofasciales para desactivar el dolor profundo y restaurar el movimiento articular. Técnica avanzada y efectiva.</p>
+          <span class="service-tag">Técnica avanzada</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fa-solid fa-hands"></i></div>
+          <div class="service-title">Terapia Manual</div>
+          <p class="service-desc">Movilizaciones, manipulaciones y técnicas manuales específicas para restaurar la biomecánica articular y reducir tensiones musculares de forma inmediata.</p>
+          <span class="service-tag">Manual</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon"><i class="fa-solid fa-house-medical"></i></div>
+          <div class="service-title">Atención a Domicilio</div>
+          <p class="service-desc">Tratamiento en la comodidad de tu hogar para quienes no pueden desplazarse o prefieren ser atendidos en un entorno familiar y tranquilo.</p>
+          <span class="service-tag">Domicilio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PROCESO
+  ════════════════════════════════════════ -->
+  <section class="process" id="proceso">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal"><i class="fa-solid fa-route"></i>&nbsp; Cómo funciona</div>
+        <h2 class="section-title reveal">Tu camino a la <span style="color:var(--mint);">recuperación</span></h2>
+        <p class="section-desc reveal">Un proceso claro, acompañado y orientado a resultados desde el primer día.</p>
+      </div>
+
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-title">Evaluación inicial</div>
+          <p class="step-desc">Análisis completo de tu historia clínica, movimiento y objetivos. Sin apuros.</p>
+        </div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-num">02</div>
+          <div class="step-title">Plan personalizado</div>
+          <p class="step-desc">Diseñamos juntos un programa adaptado a tu cuerpo, ritmo y estilo de vida.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-num">03</div>
+          <div class="step-title">Tratamiento activo</div>
+          <p class="step-desc">Sesiones enfocadas con técnicas manuales, ejercicio y tecnología para avanzar rápido.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-num">04</div>
+          <div class="step-title">Seguimiento</div>
+          <p class="step-desc">Control permanente del progreso y ajuste del plan para que los resultados sean duraderos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       VIDEOS — PLACEHOLDER
+  ════════════════════════════════════════ -->
+  <section class="videos" id="videos">
+    <div class="section-inner">
+      <div class="videos-header-row">
+        <div class="section-header reveal">
+          <div class="section-tag mint"><i class="fa-brands fa-tiktok"></i>&nbsp; En acción</div>
+          <h2 class="section-title">Mirá cómo <span>trabajo</span></h2>
+          <p class="section-desc">Videos reales del consultorio: así atiendo a mis pacientes día a día.</p>
+        </div>
+        <div class="reveal" style="text-align:right">
+          <p style="font-size:13px;color:var(--gray-600);max-width:240px;line-height:1.6;">
+            <i class="fa-solid fa-video" style="color:var(--blue);"></i>&nbsp;
+            Próximamente: videos grabados durante las sesiones con una cámara de pecho. Contenido auténtico y educativo.
+          </p>
+        </div>
+      </div>
+
+      <div class="videos-grid">
+        <!-- Placeholder 1 -->
+        <div class="video-placeholder reveal">
+          <div class="video-ph-badge">Próximamente</div>
+          <div class="video-ph-icon"><i class="fa-solid fa-video"></i></div>
+          <div class="video-ph-title">Rehabilitación de rodilla</div>
+          <div class="video-ph-sub">Video POV grabado durante la sesión — cámara de pecho</div>
+          <div class="video-ph-dot"></div>
+        </div>
+
+        <!-- Placeholder 2 -->
+        <div class="video-placeholder reveal reveal-delay-1">
+          <div class="video-ph-badge">Próximamente</div>
+          <div class="video-ph-icon"><i class="fa-solid fa-video"></i></div>
+          <div class="video-ph-title">Técnica de Dry Needling</div>
+          <div class="video-ph-sub">Mirá el proceso en primera persona desde el consultorio</div>
+          <div class="video-ph-dot"></div>
+        </div>
+
+        <!-- Placeholder 3 -->
+        <div class="video-placeholder reveal reveal-delay-2">
+          <div class="video-ph-badge">Próximamente</div>
+          <div class="video-ph-icon"><i class="fa-solid fa-video"></i></div>
+          <div class="video-ph-title">Terapia manual cervical</div>
+          <div class="video-ph-sub">Técnicas de manipulación vertebral en tiempo real</div>
+          <div class="video-ph-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       INSTAGRAM — PLACEHOLDER
+  ════════════════════════════════════════ -->
+  <section class="instagram" id="instagram">
+    <div class="section-inner">
+      <div class="ig-header">
+        <div class="section-header reveal" style="text-align:left;margin-bottom:0;">
+          <div class="section-tag mint"><i class="fa-brands fa-instagram"></i>&nbsp; Instagram</div>
+          <h2 class="section-title">Seguime en <span>Instagram</span></h2>
+          <p class="section-desc" style="margin:0;">Contenido diario sobre kinesiología, consejos de movimiento y el día a día del consultorio.</p>
+        </div>
+        <a href="#" class="ig-handle-pill reveal">
+          <i class="fa-brands fa-instagram"></i>
+          @santiagomarmara
+        </a>
+      </div>
+
+      <div class="ig-grid reveal">
+        <!-- Post grande -->
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-brands fa-instagram"></i>
+          <div class="ig-ph-label">Feed principal</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+        <!-- Posts chicos -->
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-solid fa-image"></i>
+          <div class="ig-ph-label">Post</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-solid fa-image"></i>
+          <div class="ig-ph-label">Post</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-solid fa-play-circle"></i>
+          <div class="ig-ph-label">Reel</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-solid fa-play-circle"></i>
+          <div class="ig-ph-label">Reel</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+        <div class="ig-placeholder">
+          <i class="ig-ph-icon fa-solid fa-image"></i>
+          <div class="ig-ph-label">Post</div>
+          <div class="ig-coming-soon">Próximamente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       TESTIMONIOS
+  ════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonios">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal"><i class="fa-solid fa-comments"></i>&nbsp; Opiniones</div>
+        <h2 class="section-title reveal">Lo que dicen mis <span>pacientes</span></h2>
+        <p class="section-desc reveal">Cada recuperación es una historia que me llena de orgullo.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Me operé la rodilla y pensé que no iba a volver a correr. Con Santiago recuperé la movilidad completa en 4 meses. Su dedicación y profesionalismo son increíbles."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar-placeholder">MR</div>
+            <div>
+              <div class="author-name">Martín Rodríguez</div>
+              <div class="author-desc">Rehabilitación post-quirúrgica de rodilla</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Llevaba años con dolor lumbar crónico. Santiago fue el primero que me escuchó de verdad, entendió la causa y en pocas sesiones empecé a mejorar. Muy recomendable."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar-placeholder">LC</div>
+            <div>
+              <div class="author-name">Laura Castro</div>
+              <div class="author-desc">Tratamiento de lumbalgia crónica</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"La verdad que la chupa zarpado el pibe, me hizo tocar el cielo. 100% recomendado para todos los pibes que quieran probar algo nuevo."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar-placeholder">VH</div>
+            <div>
+              <div class="author-name">Valentin Hildmann</div>
+              <div class="author-desc">Masajes de pene con la boca</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CTA BANNER
+  ════════════════════════════════════════ -->
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <div class="reveal">
+        <h2 class="cta-title">¿Listo para recuperarte<br>y volver a moverte?</h2>
+        <p class="cta-desc">Sacá tu turno hoy. La primera consulta es de evaluación completa y sin compromiso.</p>
+        <div class="cta-actions">
+          <a href="https://wa.me/5493584280521?text=Hola%20Santiago%2C%20quiero%20sacar%20un%20turno" class="btn-primary" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Escribirme por WhatsApp
+          </a>
+          <a href="tel:+5493584280521" class="cta-phone">
+            <i class="fa-solid fa-phone"></i> 3584 28-0521
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CONTACTO
+  ════════════════════════════════════════ -->
+  <section class="contact" id="contacto">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal"><i class="fa-solid fa-envelope"></i>&nbsp; Contacto</div>
+        <h2 class="section-title reveal">Hablemos <span style="color:var(--mint);">hoy</span></h2>
+        <p class="section-desc reveal">Respondemos rápido. Podés escribirnos por WhatsApp, llamar o llenar el formulario.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-item-label">Teléfono / WhatsApp</div>
+              <div class="contact-item-value">
+                <a href="tel:+5493584280521">3584 28-0521</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-1">
+            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-item-label">WhatsApp directo</div>
+              <div class="contact-item-value">
+                <a href="https://wa.me/5493584280521" target="_blank" rel="noopener">Escribir mensaje</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-2">
+            <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div>
+              <div class="contact-item-label">Instagram</div>
+              <div class="contact-item-value">
+                <a href="#" target="_blank" rel="noopener">@santiagomarmara</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-3">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-item-label">Ubicación</div>
+              <div class="contact-item-value">Río Cuarto, Córdoba, Argentina</div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-3">
+            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="contact-item-label">Horario de atención</div>
+              <div class="contact-item-value" style="font-size:14px;">
+                Lun–Vie: 8:00 – 20:00<br>
+                Sáb: 9:00 – 14:00
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <form onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" placeholder="Tu número" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="tu@email.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">¿Qué necesitás?</label>
+              <select class="form-control" style="cursor:pointer;">
+                <option value="" disabled selected>Seleccioná un servicio</option>
+                <option>Kinesiología Deportiva</option>
+                <option>Rehabilitación Traumatológica</option>
+                <option>Dolor de columna / postura</option>
+                <option>Dry Needling</option>
+                <option>Terapia Manual</option>
+                <option>Atención a domicilio</option>
+                <option>Consulta general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mensaje (opcional)</label>
+              <textarea class="form-control" placeholder="Contame un poco sobre tu situación..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <i class="fa-solid fa-paper-plane"></i>
+              Enviar consulta
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="nav-logo" style="display:inline-flex;margin-bottom:0;">
+            <div class="nav-logo-mark">SM</div>
+            <div class="nav-logo-text">
+              <div class="nav-logo-name" style="color:white;">Santiago Marmara</div>
+              <div class="nav-logo-sub">Kinesiología &amp; Rehabilitación</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Kinesiología profesional en Río Cuarto, Córdoba, Argentina. Especializado en rehabilitación deportiva,
+            traumatológica y funcional. Tu recuperación, mi prioridad.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-btn ig"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/5493584280521" class="footer-social-btn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="tel:+5493584280521" class="footer-social-btn"><i class="fa-solid fa-phone"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Servicios</div>
+          <ul class="footer-links">
+            <li><a href="#servicios">Kinesiología Deportiva</a></li>
+            <li><a href="#servicios">Rehabilitación Traumatológica</a></li>
+            <li><a href="#servicios">Columna &amp; Postura</a></li>
+            <li><a href="#servicios">Dry Needling</a></li>
+            <li><a href="#servicios">Terapia Manual</a></li>
+            <li><a href="#servicios">Atención a domicilio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#testimonios">Opiniones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2025 <span>Santiago Marmara</span> · Kinesiología Profesional · Río Cuarto, Córdoba, Argentina
+        </div>
+        <div class="footer-bottom-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          Matrícula habilitada · Atención ética y profesional
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       WHATSAPP FLOTANTE
+  ════════════════════════════════════════ -->
+  <a href="https://wa.me/5493584280521?text=Hola%20Santiago%2C%20quiero%20sacar%20un%20turno"
+     class="wa-float"
+     target="_blank"
+     rel="noopener"
+     title="Escribir por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════ -->
+  <script>
+    /* ─── Navbar scroll ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ─── Hamburger menu ─── */
+    function toggleMenu() {
+      const links = document.querySelector('.nav-links');
+      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '72px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'white';
+      links.style.padding = '16px 5%';
+      links.style.boxShadow = '0 10px 40px rgba(0,0,0,0.1)';
+    }
+
+    /* ─── Floating particles in hero ─── */
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 8 + 4;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random() * 100}%;
+        animation-duration:${Math.random() * 10 + 8}s;
+        animation-delay:${Math.random() * 10}s;
+        opacity:${Math.random() * 0.6 + 0.2};
+      `;
+      container.appendChild(p);
+    }
+
+    /* ─── Scroll reveal ─── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ─── Form submit handler ─── */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Mensaje enviado!';
+      btn.style.background = 'linear-gradient(90deg, #18c9a2, #285AC7)';
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.style.background = '';
+        e.target.reset();
+      }, 3500);
+    }
+
+    /* ─── Smooth active nav link highlight ─── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = navbar.classList.contains('scrolled') ? 'var(--blue)' : 'var(--mint)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
